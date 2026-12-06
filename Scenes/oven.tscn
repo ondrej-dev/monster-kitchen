@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b55o7hobsqobs" path="res://Scripts/oven.gd" id="1_02csr"]
 [ext_resource type="Texture2D" uid="uid://c6iudqnjiub3b" path="res://Sprites/oven1.png" id="2_0f1pq"]
+[ext_resource type="Texture2D" uid="uid://d0qlc7ae03nm2" path="res://Sprites/fire.png" id="3_0f1pq"]
 [ext_resource type="Texture2D" uid="uid://dlxvqfuiig14" path="res://Sprites/oven_closed.png" id="3_ewkr2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oisxg"]
@@ -21,9 +22,18 @@ size = Vector2(42.875, 34)
 
 [node name="Oven" type="Node2D" unique_id=668297961]
 script = ExtResource("1_02csr")
+temp1 = 1.0
+temp2 = 5.0
+temp3 = 10.0
+temp4 = 50.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=974221393]
 texture = ExtResource("2_0f1pq")
+
+[node name="Fire" type="Sprite2D" parent="." unique_id=1430174268]
+visible = false
+position = Vector2(0, -33)
+texture = ExtResource("3_0f1pq")
 
 [node name="Doors" type="Area2D" parent="." unique_id=458316734]
 
@@ -59,9 +69,12 @@ shape = SubResource("RectangleShape2D_0f1pq")
 position = Vector2(114.5625, -52)
 shape = SubResource("RectangleShape2D_ewkr2")
 
+[node name="Timer" type="Timer" parent="." unique_id=594588031]
+
 [connection signal="mouse_entered" from="Doors" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Doors" to="." method="_on_area_2d_mouse_exited"]
 [connection signal="input_event" from="Bt1" to="." method="_on_bt_1_input_event"]
 [connection signal="input_event" from="Bt2" to="." method="_on_bt_2_input_event"]
 [connection signal="input_event" from="Bt3" to="." method="_on_bt_3_input_event"]
 [connection signal="input_event" from="Bt4" to="." method="_on_bt_4_input_event"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
