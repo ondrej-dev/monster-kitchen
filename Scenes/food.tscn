@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c25umylycr134"]
+
+[ext_resource type="Script" uid="uid://1fl6g2hfy0be" path="res://Scripts/food.gd" id="1_fhto3"]
+[ext_resource type="Texture2D" uid="uid://cy27am66impft" path="res://Sprites/Steak/steak_raw.png" id="1_j4qko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oisxg"]
+size = Vector2(167, 119)
+
+[node name="Food" type="Area2D" unique_id=1206146228]
+script = ExtResource("1_fhto3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1080383081]
+texture = ExtResource("1_j4qko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=595643882]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_oisxg")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

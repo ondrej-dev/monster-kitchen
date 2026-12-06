@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dmnofhrcmbgw" path="res://Sprites/bg.png" id="1_23qos"]
 [ext_resource type="Texture2D" uid="uid://dhs87ksamiari" path="res://Sprites/table.png" id="2_lvc4q"]
 [ext_resource type="AudioStream" uid="uid://8w8a3hp20xt2" path="res://SFX/freesound_community-cafe-noise-32940.mp3" id="4_6pjjr"]
+[ext_resource type="PackedScene" uid="uid://c25umylycr134" path="res://Scenes/food.tscn" id="4_pb1w8"]
 
 [node name="Kitchen" type="Node2D" unique_id=375650209]
 
@@ -17,6 +18,9 @@ texture = ExtResource("2_lvc4q")
 
 [node name="Oven" parent="." unique_id=668297961 instance=ExtResource("1_7u47w")]
 position = Vector2(418, 182)
+
+[node name="Food" parent="." unique_id=1206146228 instance=ExtResource("4_pb1w8")]
+position = Vector2(122, 285)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1085843963]
 stream = ExtResource("4_6pjjr")
