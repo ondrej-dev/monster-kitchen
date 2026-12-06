@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://cpqwlffwy70he"]
 
 [ext_resource type="PackedScene" uid="uid://bbi6gll3gm70s" path="res://Scenes/oven.tscn" id="1_7u47w"]
+[ext_resource type="Texture2D" uid="uid://dmnofhrcmbgw" path="res://Sprites/bg.png" id="1_23qos"]
+[ext_resource type="Texture2D" uid="uid://dhs87ksamiari" path="res://Sprites/table.png" id="2_lvc4q"]
 
 [node name="Kitchen" type="Node2D" unique_id=375650209]
 
+[node name="Bg" type="Sprite2D" parent="." unique_id=963769951]
+texture = ExtResource("1_23qos")
+centered = false
+
+[node name="Table" type="Sprite2D" parent="." unique_id=1550210574]
+position = Vector2(320, 195)
+texture = ExtResource("2_lvc4q")
+
 [node name="Oven" parent="." unique_id=668297961 instance=ExtResource("1_7u47w")]
-position = Vector2(294, 182)
+position = Vector2(418, 182)

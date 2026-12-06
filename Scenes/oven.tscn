@@ -7,20 +7,61 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oisxg"]
 size = Vector2(334, 208)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ji05"]
+size = Vector2(41, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_02csr"]
+size = Vector2(47.5, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0f1pq"]
+size = Vector2(51.75, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewkr2"]
+size = Vector2(42.875, 34)
+
 [node name="Oven" type="Node2D" unique_id=668297961]
 script = ExtResource("1_02csr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=974221393]
 texture = ExtResource("2_0f1pq")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=458316734]
+[node name="Doors" type="Area2D" parent="." unique_id=458316734]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1944399792]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors" unique_id=1944399792]
+visible = false
 position = Vector2(20, 74)
 shape = SubResource("RectangleShape2D_oisxg")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=237813810]
+[node name="Sprite2D" type="Sprite2D" parent="Doors" unique_id=237813810]
 texture = ExtResource("3_ewkr2")
 
-[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[node name="Bt1" type="Area2D" parent="." unique_id=620211911]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bt1" unique_id=1306920010]
+position = Vector2(-91.5, -49)
+shape = SubResource("RectangleShape2D_7ji05")
+
+[node name="Bt2" type="Area2D" parent="." unique_id=568692233]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bt2" unique_id=847166633]
+position = Vector2(-27.75, -46)
+shape = SubResource("RectangleShape2D_02csr")
+
+[node name="Bt3" type="Area2D" parent="." unique_id=173433761]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bt3" unique_id=196894753]
+position = Vector2(43.125, -51.5)
+shape = SubResource("RectangleShape2D_0f1pq")
+
+[node name="Bt4" type="Area2D" parent="." unique_id=1927859085]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bt4" unique_id=432159868]
+position = Vector2(114.5625, -52)
+shape = SubResource("RectangleShape2D_ewkr2")
+
+[connection signal="mouse_entered" from="Doors" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Doors" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="input_event" from="Bt1" to="." method="_on_bt_1_input_event"]
+[connection signal="input_event" from="Bt2" to="." method="_on_bt_2_input_event"]
+[connection signal="input_event" from="Bt3" to="." method="_on_bt_3_input_event"]
+[connection signal="input_event" from="Bt4" to="." method="_on_bt_4_input_event"]
