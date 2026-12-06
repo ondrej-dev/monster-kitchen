@@ -1,6 +1,8 @@
 extends Node2D
 var opened
 var closed
+var button
+var doors
 var direction
 var is_rotating
 var interactable: bool
@@ -15,6 +17,8 @@ func _ready() -> void:
 	opened = load("res://Sprites/oven_opened.png")
 	$Fire.visible = false
 	interactable = true
+	button = load("res://SFX/soundreality-switch-150130.mp3")
+	doors = load("res://SFX/universfield-opening-metal-door-199581.mp3")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -25,6 +29,8 @@ func _process(delta: float) -> void:
 func _on_area_2d_mouse_entered() -> void:
 	if interactable == true:
 		$Doors/Sprite2D.texture = opened
+		$AudioStreamPlayer2D.stream = doors
+		$AudioStreamPlayer2D.play()
 	elif interactable == false:
 		$Doors/Sprite2D.texture = closed
 
@@ -32,6 +38,8 @@ func _on_area_2d_mouse_entered() -> void:
 func _on_area_2d_mouse_exited() -> void:
 	if interactable == true:
 		$Doors/Sprite2D.texture = closed
+		$AudioStreamPlayer2D.stream = doors
+		$AudioStreamPlayer2D.play()
 	
 
 
@@ -60,6 +68,8 @@ func _on_bt_4_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> 
 			oven_process(2, temp4)
 			
 func oven_process(wait_time, temp):
+	$AudioStreamPlayer2D.stream = button
+	$AudioStreamPlayer2D.play()
 	interactable = false
 	Global.temperature = temp
 	$Timer.wait_time = wait_time
@@ -70,6 +80,7 @@ func oven_process(wait_time, temp):
 func reset():
 	$Fire.visible = false
 	interactable = true
+	Global.temperature = 0
 
 
 func _on_timer_timeout() -> void:

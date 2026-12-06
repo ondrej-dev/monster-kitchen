@@ -2,8 +2,24 @@
 
 [ext_resource type="Script" uid="uid://b55o7hobsqobs" path="res://Scripts/oven.gd" id="1_02csr"]
 [ext_resource type="Texture2D" uid="uid://c6iudqnjiub3b" path="res://Sprites/oven1.png" id="2_0f1pq"]
+[ext_resource type="AudioStream" uid="uid://dajhulq27x2co" path="res://SFX/universfield-opening-metal-door-199581.mp3" id="2_ewkr2"]
 [ext_resource type="Texture2D" uid="uid://d0qlc7ae03nm2" path="res://Sprites/fire.png" id="3_0f1pq"]
 [ext_resource type="Texture2D" uid="uid://dlxvqfuiig14" path="res://Sprites/oven_closed.png" id="3_ewkr2"]
+[ext_resource type="Texture2D" uid="uid://buleviirqkmsn" path="res://Sprites/fire2.png" id="5_6s14r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oisxg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0f1pq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6s14r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oisxg"]
 size = Vector2(334, 208)
@@ -27,13 +43,17 @@ temp2 = 5.0
 temp3 = 10.0
 temp4 = 50.0
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1221850858]
+stream = ExtResource("2_ewkr2")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=974221393]
 texture = ExtResource("2_0f1pq")
 
-[node name="Fire" type="Sprite2D" parent="." unique_id=1430174268]
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=749551026]
 visible = false
 position = Vector2(0, -33)
-texture = ExtResource("3_0f1pq")
+sprite_frames = SubResource("SpriteFrames_oisxg")
+autoplay = "default"
 
 [node name="Doors" type="Area2D" parent="." unique_id=458316734]
 
