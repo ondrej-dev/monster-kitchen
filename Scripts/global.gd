@@ -1,6 +1,7 @@
 extends Node
 var temperature = 0
 var food_state = 1
+var food_pos: Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

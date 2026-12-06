@@ -70,18 +70,21 @@ z_index = 1
 texture = ExtResource("3_ewkr2")
 
 [node name="Bt1" type="Area2D" parent="." unique_id=620211911]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bt1" unique_id=1306920010]
 position = Vector2(-91.5, -49)
 shape = SubResource("RectangleShape2D_7ji05")
 
 [node name="Bt2" type="Area2D" parent="." unique_id=568692233]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bt2" unique_id=847166633]
 position = Vector2(-27.75, -46)
 shape = SubResource("RectangleShape2D_02csr")
 
 [node name="Bt3" type="Area2D" parent="." unique_id=173433761]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bt3" unique_id=196894753]
 position = Vector2(43.125, -51.5)

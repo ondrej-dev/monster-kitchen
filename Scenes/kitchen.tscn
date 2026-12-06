@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bbi6gll3gm70s" path="res://Scenes/oven.tscn" id="1_7u47w"]
 [ext_resource type="Texture2D" uid="uid://dmnofhrcmbgw" path="res://Sprites/bg.png" id="1_23qos"]
+[ext_resource type="PackedScene" uid="uid://cdgi4i1d6gy2o" path="res://Scenes/croc.tscn" id="2_jbuf1"]
 [ext_resource type="Texture2D" uid="uid://dhs87ksamiari" path="res://Sprites/table.png" id="2_lvc4q"]
 [ext_resource type="AudioStream" uid="uid://8w8a3hp20xt2" path="res://SFX/freesound_community-cafe-noise-32940.mp3" id="4_6pjjr"]
 [ext_resource type="PackedScene" uid="uid://c25umylycr134" path="res://Scenes/food.tscn" id="4_pb1w8"]
@@ -11,6 +12,9 @@
 [node name="Bg" type="Sprite2D" parent="." unique_id=963769951]
 texture = ExtResource("1_23qos")
 centered = false
+
+[node name="Croc" parent="." unique_id=508438303 instance=ExtResource("2_jbuf1")]
+position = Vector2(109, 355)
 
 [node name="Table" type="Sprite2D" parent="." unique_id=1550210574]
 position = Vector2(320, 195)
