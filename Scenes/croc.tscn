@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwfafsq4nqse2" path="res://Scripts/customer.gd" id="1_ikh0a"]
 [ext_resource type="Texture2D" uid="uid://crj3fri86l0gj" path="res://Sprites/croc.png" id="2_3dikw"]
+[ext_resource type="AudioStream" uid="uid://jqposvjiebdl" path="res://SFX/soumages-a-dry-hacking-cough-642876.mp3" id="3_3dikw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oisxg"]
 size = Vector2(170, 259)
@@ -23,6 +24,9 @@ texture = ExtResource("2_3dikw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1174814710]
 position = Vector2(3, -7.5)
 shape = SubResource("RectangleShape2D_oisxg")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2141355379]
+stream = ExtResource("3_3dikw")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="timeout" from="Count" to="." method="_on_count_timeout"]

@@ -55,12 +55,14 @@ func _on_area_entered(area: Area2D) -> void:
 	elif Global.food_state == current["wanted_state"]:
 		is_waiting = false
 		$Sprite2D.texture = current["happy"]
+		$AudioStreamPlayer2D.play()
 		area.movable = false
 		area.visible = false # steak "zmizí" v tlamě monstra
 		$Count.start()
 		slide_out()
 	else:
 		$Sprite2D.texture = current["burnt"]
+		$AudioStreamPlayer2D.play()
 
 		
 func slide_in() -> void:

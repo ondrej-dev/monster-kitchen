@@ -10,6 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://bcsw8q0qddfv5" path="res://Sprites/notes.png" id="5_cetdd"]
 [ext_resource type="Texture2D" uid="uid://llbn8nio51ds" path="res://Sprites/Closed.png" id="9_kr0tx"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kr0tx"]
+bg_color = Color(0.84993255, 0.22847223, 0.31850073, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_blend = true
+corner_detail = 12
+
 [node name="Kitchen" type="Node2D" unique_id=375650209]
 script = ExtResource("1_o8uib")
 
@@ -51,8 +60,27 @@ text = "Orders:"
 
 [node name="Closed" type="Sprite2D" parent="." unique_id=1020245815]
 visible = false
-z_index = 6
+z_index = 1
 position = Vector2(328.99997, 177)
 rotation = 0.19647339
 scale = Vector2(1.9851125, 1.9851125)
 texture = ExtResource("9_kr0tx")
+
+[node name="Button" type="Button" parent="." unique_id=1758675463]
+z_index = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 122.0
+offset_top = 147.0
+offset_right = 498.0
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_kr0tx")
+text = "Play again"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
