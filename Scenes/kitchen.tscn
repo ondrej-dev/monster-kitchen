@@ -2,12 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://bbi6gll3gm70s" path="res://Scenes/oven.tscn" id="1_7u47w"]
 [ext_resource type="Texture2D" uid="uid://dmnofhrcmbgw" path="res://Sprites/bg.png" id="1_23qos"]
+[ext_resource type="Script" uid="uid://dhx7o6itemm03" path="res://Scripts/kitchen.gd" id="1_o8uib"]
 [ext_resource type="PackedScene" uid="uid://cdgi4i1d6gy2o" path="res://Scenes/croc.tscn" id="2_jbuf1"]
 [ext_resource type="Texture2D" uid="uid://dhs87ksamiari" path="res://Sprites/table.png" id="2_lvc4q"]
 [ext_resource type="AudioStream" uid="uid://8w8a3hp20xt2" path="res://SFX/freesound_community-cafe-noise-32940.mp3" id="4_6pjjr"]
 [ext_resource type="PackedScene" uid="uid://c25umylycr134" path="res://Scenes/food.tscn" id="4_pb1w8"]
+[ext_resource type="Texture2D" uid="uid://bcsw8q0qddfv5" path="res://Sprites/notes.png" id="5_cetdd"]
+[ext_resource type="Texture2D" uid="uid://llbn8nio51ds" path="res://Sprites/Closed.png" id="9_kr0tx"]
 
 [node name="Kitchen" type="Node2D" unique_id=375650209]
+script = ExtResource("1_o8uib")
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=963769951]
 texture = ExtResource("1_23qos")
@@ -23,9 +27,32 @@ texture = ExtResource("2_lvc4q")
 [node name="Oven" parent="." unique_id=668297961 instance=ExtResource("1_7u47w")]
 position = Vector2(418, 182)
 
+[node name="Notes" type="Sprite2D" parent="." unique_id=590387708]
+z_index = 1
+position = Vector2(336, 136)
+rotation = -0.26956585
+scale = Vector2(0.18162243, 0.18162242)
+texture = ExtResource("5_cetdd")
+
 [node name="Food" parent="." unique_id=1206146228 instance=ExtResource("4_pb1w8")]
 position = Vector2(122, 285)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1085843963]
 stream = ExtResource("4_6pjjr")
 autoplay = true
+
+[node name="Label" type="Label" parent="." unique_id=429875929]
+offset_left = 19.0
+offset_top = -1.0
+offset_right = 138.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 33
+text = "Orders:"
+
+[node name="Closed" type="Sprite2D" parent="." unique_id=1020245815]
+visible = false
+z_index = 6
+position = Vector2(328.99997, 177)
+rotation = 0.19647339
+scale = Vector2(1.9851125, 1.9851125)
+texture = ExtResource("9_kr0tx")

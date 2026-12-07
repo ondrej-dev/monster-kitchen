@@ -3,10 +3,12 @@ var raw
 var cooked
 var burnt
 var movable = false
+var start_pos: Vector2
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	position = Vector2(122, 285)
+	start_pos = Vector2(122, 285)
 	raw = load("res://Sprites/Steak/steak_raw.png")
 	cooked = load("res://Sprites/Steak/steak_cooked.png")
 	burnt = load("res://Sprites/Steak/steak_burnt.png")
