@@ -7,7 +7,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$Label.text = "Orders: " + str(Global.orders) + "/5"
 	
-	if Global.orders == 2 and $Closed.visible == false:
+	if Global.orders == 5 and $Closed.visible == false:
 		$Closed.visible = true
 		var tween = create_tween()
 		tween.tween_property($Closed, "position:y", 177.0, 0.4).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)

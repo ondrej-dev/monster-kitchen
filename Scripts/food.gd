@@ -10,8 +10,8 @@ var start_pos: Vector2
 func _ready() -> void:
 	start_pos = Vector2(122, 285)
 	raw = load("res://Sprites/Steak/steak_raw.png")
-	cooked = load("res://Sprites/Steak/steak_cooked.png")
-	burnt = load("res://Sprites/Steak/steak_burnt.png")
+	cooked = load("res://Sprites/Steak/steak_burnt.png")
+	burnt = load("res://Sprites/Steak/steak_ultra_burnt.png")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

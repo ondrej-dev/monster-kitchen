@@ -17,7 +17,25 @@ var monsters = [
 		"happy": preload("res://Sprites/octopus_happy.png"),
 		"burnt": preload("res://Sprites/octopus_burnt.png"),
 		"wanted_state": 3 # chobotnice chce spálený steak (3) - klidně změň na 2
-	}
+	},
+	{
+		"idle": preload("res://Sprites/vampire.png"),
+		"happy": preload("res://Sprites/vampire_happy.png"),
+		"burnt": preload("res://Sprites/vampire_burnt.png"),
+		"wanted_state": 2 # chce upečený steak (2)
+	},
+	{
+		"idle": preload("res://Sprites/alien.png"),
+		"happy": preload("res://Sprites/alien_happy.png"),
+		"burnt": preload("res://Sprites/alien_burnt.png"),
+		"wanted_state": 3 # chobotnice chce spálený steak (3) - klidně změň na 2
+	},
+	{
+		"idle": preload("res://Sprites/spider.png"),
+		"happy": preload("res://Sprites/spider_happy.png"),
+		"burnt": preload("res://Sprites/spider_burnt.png"),
+		"wanted_state": 2 # chobotnice chce spálený steak (3) - klidně změň na 2
+	},
 ]
 
 func _ready() -> void:

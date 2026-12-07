@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdgi4i1d6gy2o"]
 
-[ext_resource type="Script" uid="uid://bwfafsq4nqse2" path="res://Scripts/croc.gd" id="1_ikh0a"]
+[ext_resource type="Script" uid="uid://bwfafsq4nqse2" path="res://Scripts/customer.gd" id="1_ikh0a"]
 [ext_resource type="Texture2D" uid="uid://crj3fri86l0gj" path="res://Sprites/croc.png" id="2_3dikw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oisxg"]
