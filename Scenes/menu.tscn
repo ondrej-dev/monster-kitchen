@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dgxofjxknf50p"]
+
+[ext_resource type="Script" uid="uid://bsk5hjbatstow" path="res://Scripts/menu.gd" id="1_wwsa2"]
+[ext_resource type="Texture2D" uid="uid://dmnofhrcmbgw" path="res://Sprites/bg.png" id="2_7qvly"]
+[ext_resource type="Texture2D" uid="uid://dhs87ksamiari" path="res://Sprites/table.png" id="4_g8i7c"]
+[ext_resource type="Texture2D" uid="uid://dc20m8w8u4yhh" path="res://Sprites/Logo.png" id="4_jsrd8"]
+[ext_resource type="Texture2D" uid="uid://ckngkl7bpvasy" path="res://Sprites/button.png" id="5_wbdvm"]
+
+[node name="Kitchen" type="Node2D" unique_id=375650209]
+script = ExtResource("1_wwsa2")
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=963769951]
+texture = ExtResource("2_7qvly")
+centered = false
+
+[node name="Table" type="Sprite2D" parent="." unique_id=1550210574]
+position = Vector2(320, 195)
+texture = ExtResource("4_g8i7c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775792110]
+position = Vector2(205, 127)
+scale = Vector2(0.7647059, 0.7647059)
+texture = ExtResource("4_jsrd8")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=609224068]
+offset_left = 180.0
+offset_top = 234.0
+offset_right = 393.0
+offset_bottom = 356.0
+texture_normal = ExtResource("5_wbdvm")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

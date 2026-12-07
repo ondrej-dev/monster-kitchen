@@ -42,6 +42,11 @@ func _ready() -> void:
 	$Sprite2D.texture = monsters[current_index]["idle"]
 	position.y = hidden_y
 	slide_in()
+	
+func _process(delta: float) -> void:
+	if current_index < monsters.size():
+		Global.wanted_state = monsters[current_index]["wanted_state"]
+
 
 func _on_area_entered(area: Area2D) -> void:
 	# Reaguje jen na steak, když monstrum zrovna čeká u okénka

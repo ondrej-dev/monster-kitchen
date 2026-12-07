@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dhx7o6itemm03" path="res://Scripts/kitchen.gd" id="1_o8uib"]
 [ext_resource type="PackedScene" uid="uid://cdgi4i1d6gy2o" path="res://Scenes/croc.tscn" id="2_jbuf1"]
 [ext_resource type="Texture2D" uid="uid://dhs87ksamiari" path="res://Sprites/table.png" id="2_lvc4q"]
+[ext_resource type="Texture2D" uid="uid://r758goh6k5lw" path="res://Sprites/textbox.png" id="4_2cl3g"]
 [ext_resource type="AudioStream" uid="uid://8w8a3hp20xt2" path="res://SFX/freesound_community-cafe-noise-32940.mp3" id="4_6pjjr"]
 [ext_resource type="PackedScene" uid="uid://c25umylycr134" path="res://Scenes/food.tscn" id="4_pb1w8"]
 [ext_resource type="Texture2D" uid="uid://bcsw8q0qddfv5" path="res://Sprites/notes.png" id="5_cetdd"]
@@ -29,6 +30,13 @@ centered = false
 [node name="Croc" parent="." unique_id=508438303 instance=ExtResource("2_jbuf1")]
 position = Vector2(109, 355)
 
+[node name="Textbox" type="Sprite2D" parent="Croc" unique_id=1359136338]
+position = Vector2(152, -98)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_2cl3g")
+
+[node name="Sprite2D" type="Sprite2D" parent="Croc/Textbox" unique_id=178265610]
+
 [node name="Table" type="Sprite2D" parent="." unique_id=1550210574]
 position = Vector2(320, 195)
 texture = ExtResource("2_lvc4q")
@@ -51,15 +59,14 @@ stream = ExtResource("4_6pjjr")
 autoplay = true
 
 [node name="Label" type="Label" parent="." unique_id=429875929]
-offset_left = 19.0
+offset_left = 428.0
 offset_top = -1.0
-offset_right = 138.0
+offset_right = 547.0
 offset_bottom = 45.0
 theme_override_font_sizes/font_size = 33
 text = "Orders:"
 
 [node name="Closed" type="Sprite2D" parent="." unique_id=1020245815]
-visible = false
 z_index = 1
 position = Vector2(328.99997, 177)
 rotation = 0.19647339
@@ -73,10 +80,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 122.0
-offset_top = 147.0
-offset_right = 498.0
-offset_bottom = 258.0
+offset_left = 124.0
+offset_top = 251.0
+offset_right = 500.0
+offset_bottom = 362.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 75
